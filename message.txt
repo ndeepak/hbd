@@ -1,0 +1,43 @@
+Press any key to continue (you have 10 seconds).j
+Creating Server HospitalVoyage....................................[OK]
+:Cut & Paste these lines to your workstation's shell to retain access:
+######################################################################
+cat >~/.ssh/id_sf-lsd-segfault-net <<'__EOF__'
+-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+QyNTUxOQAAACB3jmp/3JyvY9ABgjrx4+sBnQ0T+yHsB4HTBMcJqC2OtgAAAIiJ9mzOifZs
+zgAAAAtzc2gtZWQyNTUxOQAAACB3jmp/3JyvY9ABgjrx4+sBnQ0T+yHsB4HTBMcJqC2Otg
+AAAEAs6YNqZSzAfZDl5/vDOB0vv7EZMxMUc/fEipuZ9A3eCHeOan/cnK9j0AGCOvHj6wGd
+DRP7IewHgdMExwmoLY62AAAAAAECAwQF
+-----END OPENSSH PRIVATE KEY-----
+__EOF__
+cat >>~/.ssh/config <<'__EOF__'
+host hospitalvoyage
+    User root
+    HostName lsd.segfault.net
+    IdentityFile ~/.ssh/id_sf-lsd-segfault-net
+    SetEnv SECRET=NZpLnVrTriyqsEVbosMyccIN
+    LocalForward 5900 0:5900
+__EOF__
+chmod 600 ~/.ssh/config ~/.ssh/id_sf-lsd-segfault-net
+######################################################################
+Thereafter use these commands:
+--> ssh  hospitalvoyage
+--> sftp hospitalvoyage
+--> scp  hospitalvoyage:stuff.tar.gz ~/
+--> sshfs -o reconnect hospitalvoyage:/sec ~/sec 
+----------------------------------------------------------------------
+Token             : No See https://thc.org/segfault/token
+Your workstation  : 176.100.37.249  (Germany)
+Reverse Port      : Type curl sf/port for reverse port.
+Exit cryptostorm  : 146.70.240.205  (Florida)
+Exit mullvad      : 154.47.16.59    (Bogota/Colombia)
+TOR Proxy         : 172.20.0.111:9050
+Shared storage    : /everyone/HospitalVoyage   (encrypted)
+Your storage      : /sec                       (encrypted)
+Your Onion WWW    : /onion                     (encrypted)
+Your Web Page     : http://ftk4x6klwl5uwkgk75smxlod5hvxy4ayjct42vicubivznxjx5fyilyd.onion/hospitalvoyage/
+SSH               : ssh -o "SetEnv SECRET=NZpLnVrTriyqsEVbosMyccIN" root@lsd.segfault.net
+SSH (TOR)         : torsocks ssh -o "SetEnv SECRET=NZpLnVrTriyqsEVbosMyccIN" root@pwazc2ops4uitnwgmu6pkgqtyaoou5d3an4jvbfya3xrz2k63pfqawyd.onion
+SSH (gsocket)     : gsocket -s OGUyNjdhNmEM ssh -o "SetEnv SECRET=NZpLnVrTriyqsEVbosMyccIN" root@lsd.segfault.gsocket
+SECRET            : NZpLnVrTriyqsEVbosMyccIN <<<  WRITE THIS DOWN  <<<
